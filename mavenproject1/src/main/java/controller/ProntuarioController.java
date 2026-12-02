@@ -69,20 +69,23 @@ public class ProntuarioController {
             throw new Exception("CPF do paciente não informado.");
         }
 
-        Prontuario prontuario = dao.buscarPorCpfPaciente(cpfPaciente);
-        
+        String cpfLimpo = cpfPaciente.trim();
+        Prontuario prontuario = dao.buscarPorCpfPaciente(cpfLimpo);
+
         if (prontuario != null) {
             String historicoAtual = prontuario.getObservacoes1();
             if (historicoAtual == null) {
                 historicoAtual = "";
             }
-            
+
             String novoHistorico = historicoAtual + "\n- EXAME: " + resumoExame;
-            
             prontuario.setObservacoes1(novoHistorico.trim());
             dao.editar(prontuario);
         } else {
-            throw new Exception("Prontuário não encontrado! Crie o prontuário primeiro.");
+            Prontuario novoProntuario = new Prontuario();
+            novoProntuario.setCpfPaciente(cpfLimpo);
+            novoProntuario.setObservacoes1("- EXAME: " + resumoExame);
+            dao.salvar(novoProntuario);
         }
     }
 }

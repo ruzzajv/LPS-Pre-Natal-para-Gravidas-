@@ -17,7 +17,7 @@ public class LoginV2 extends javax.swing.JFrame {
     public void setTelaAnterior(javax.swing.JFrame tela) {
         this.telaAnterior = tela;
     }
-
+    
     /**
      * Creates new form LoginV2
      */

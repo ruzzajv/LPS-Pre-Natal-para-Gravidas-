@@ -4,6 +4,7 @@ import controller.AgendaController;
 import controller.ConsultaController;
 import dao.ConsultaDAO;
 import entidades.Consulta;
+import entidades.Medico;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -22,22 +23,39 @@ public class FrAgenda extends javax.swing.JFrame {
     private javax.swing.JFrame telaAnterior;
     private List<Consulta> listaConsultas;
 
+    FrAgenda(Medico medicoLogado) {
+        initComponents();
+        setLocationRelativeTo(null);
+        carregarTabela();
+    }
+
     public void setTelaAnterior(javax.swing.JFrame tela) {
         this.telaAnterior = tela;
     }
+
     public final void carregarTabela() {
         DefaultTableModel modelo = (DefaultTableModel) tableAgenda.getModel();
         modelo.setNumRows(0);
-
-        // Substitui Title 1, Title 2, Title 3, Title 4 pelos nomes reais mostrando a Paciente!
         modelo.setColumnIdentifiers(new Object[]{"Paciente (Gestante)", "Médico", "Data", "Hora"});
 
         AgendaController agendaController = new AgendaController();
         ConsultaController consultaController = new ConsultaController();
-        this.listaConsultas = agendaController.listarConsultasDaAgenda();
+        List<Consulta> todasConsultas = agendaController.listarConsultasDaAgenda();
 
-        if (this.listaConsultas != null) {
-            for (Consulta c : this.listaConsultas) {
+        entidades.Usuario logado = controller.SessaoController.getUsuarioLogado();
+        this.listaConsultas = new java.util.ArrayList<>();
+
+        if (todasConsultas != null) {
+            for (Consulta c : todasConsultas) {
+
+                if (logado instanceof Medico) {
+                    if (c.getMedico() == null || !c.getMedico().getId().equals(logado.getId())) {
+                        continue;
+                    }
+                }
+
+                this.listaConsultas.add(c);
+
                 String nomePaciente = (c.getGestante() != null && c.getGestante().getNome() != null)
                         ? c.getGestante().getNome()
                         : "Não informada";
@@ -54,7 +72,8 @@ public class FrAgenda extends javax.swing.JFrame {
                 });
             }
         }
-}
+    }
+
     /**
      * Creates new form FrAgenda
      */
@@ -213,23 +232,23 @@ public class FrAgenda extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCriarAgendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCriarAgendaActionPerformed
-    FrConsulta telaConsulta = new FrConsulta();
+        FrConsulta telaConsulta = new FrConsulta();
         telaConsulta.setTelaAnterior(this);
         telaConsulta.setLocationRelativeTo(null);
         telaConsulta.setVisible(true);
-        this.setVisible(false);        
+        this.setVisible(false);
     }//GEN-LAST:event_btnCriarAgendaActionPerformed
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
-    this.dispose(); 
-        
+        this.dispose();
+
         if (this.telaAnterior != null) {
             this.telaAnterior.setVisible(true);
         }
     }//GEN-LAST:event_btnVoltarActionPerformed
 
     private void btnEditarAgendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarAgendaActionPerformed
-    int linhaSelecionada = tableAgenda.getSelectedRow();
+        int linhaSelecionada = tableAgenda.getSelectedRow();
 
         if (linhaSelecionada == -1 || listaConsultas == null || linhaSelecionada >= listaConsultas.size()) {
             JOptionPane.showMessageDialog(this, "Selecione uma consulta na tabela para editar!", "Aviso", JOptionPane.WARNING_MESSAGE);
@@ -246,7 +265,7 @@ public class FrAgenda extends javax.swing.JFrame {
     }//GEN-LAST:event_btnEditarAgendaActionPerformed
 
     private void btnApagarAgendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnApagarAgendaActionPerformed
-    int linhaSelecionada = tableAgenda.getSelectedRow();
+        int linhaSelecionada = tableAgenda.getSelectedRow();
 
         if (linhaSelecionada == -1 || listaConsultas == null || linhaSelecionada >= listaConsultas.size()) {
             JOptionPane.showMessageDialog(this, "Selecione uma consulta na tabela para apagar!", "Aviso", JOptionPane.WARNING_MESSAGE);
@@ -277,12 +296,10 @@ public class FrAgenda extends javax.swing.JFrame {
     }//GEN-LAST:event_btnApagarAgendaActionPerformed
 
     private void btnSalvarAgendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarAgendaActionPerformed
-    carregarTabela();
+        carregarTabela();
         JOptionPane.showMessageDialog(this, "Agenda atualizada!");        // TODO add your handling code here:
     }//GEN-LAST:event_btnSalvarAgendaActionPerformed
 
-  
-    
     @Override
     public void setVisible(boolean b) {
         if (b) {
@@ -290,8 +307,7 @@ public class FrAgenda extends javax.swing.JFrame {
         }
         super.setVisible(b);
     }
-    
-    
+
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">

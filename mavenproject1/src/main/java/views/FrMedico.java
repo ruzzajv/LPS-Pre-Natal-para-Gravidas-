@@ -13,6 +13,12 @@ import controller.UsuarioController;
 public class FrMedico extends javax.swing.JFrame {
 
     private javax.swing.JFrame telaAnterior;
+    private entidades.Medico medicoLogado;
+
+    public void setMedicoLogado(entidades.Medico medico) {
+        this.medicoLogado = medico;
+    }
+    
 
     public void setTelaAnterior(javax.swing.JFrame tela) {
         this.telaAnterior = tela;
@@ -113,7 +119,7 @@ public class FrMedico extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVizualizarAgendaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVizualizarAgendaActionPerformed
-        FrAgenda telaAgenda = new FrAgenda();
+        FrAgenda telaAgenda = new FrAgenda(this.medicoLogado);
         telaAgenda.setTelaAnterior(this);
         telaAgenda.setLocationRelativeTo(null);
         telaAgenda.setVisible(true);
@@ -141,7 +147,7 @@ public class FrMedico extends javax.swing.JFrame {
             telaRegistrarExame.setLocationRelativeTo(null);
             telaRegistrarExame.setVisible(true);
             this.setVisible(false);
-        }  
+        }
     }//GEN-LAST:event_btnRegistrarExamesActionPerformed
 
     private void btnAcessarPronturariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAcessarPronturariosActionPerformed
@@ -203,3 +209,4 @@ public class FrMedico extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }
+S

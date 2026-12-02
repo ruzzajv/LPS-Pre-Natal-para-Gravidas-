@@ -16,15 +16,24 @@ public class FrCadUsuario extends javax.swing.JFrame {
     private javax.swing.JFrame telaAnterior;
     private String perfilUsuarioLogado;
     private Long idUsuarioEdicao = null;
-    
+
     private void adicionarMascaraCPF() {
-    try {
-        javax.swing.text.MaskFormatter maskCPF = new javax.swing.text.MaskFormatter("###.###.###-##");
-        maskCPF.install( txtCpf);
-    } catch (java.text.ParseException ex) { 
-        java.util.logging.Logger.getLogger(FrCadUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        try {
+            javax.swing.text.MaskFormatter maskCPF = new javax.swing.text.MaskFormatter("###.###.###-##");
+            maskCPF.install(txtCpf);
+        } catch (java.text.ParseException ex) {
+            java.util.logging.Logger.getLogger(FrCadUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
     }
-}
+     private void adicionarMascaraDataNasc() {
+        try {
+            javax.swing.text.MaskFormatter maskData = new javax.swing.text.MaskFormatter("##/##/####");
+            maskData.install(txtDataNascimento);
+        } catch (java.text.ParseException ex) {
+            java.util.logging.Logger.getLogger(FrCadUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+    }
+
 
     public void setTelaAnterior(javax.swing.JFrame tela) {
         this.telaAnterior = tela;
@@ -39,10 +48,12 @@ public class FrCadUsuario extends javax.swing.JFrame {
         initComponents();
         aplicarPermissoes();
         adicionarMascaraCPF();
+        adicionarMascaraDataNasc();
+        
     }
 
     private void aplicarPermissoes() {
-     
+
         btnUsuarioTipoGestante.setVisible(false);
         btnUsuarioTipoMedico.setVisible(false);
         btnUsuarioTipoAtendente.setVisible(false);
@@ -52,16 +63,15 @@ public class FrCadUsuario extends javax.swing.JFrame {
             return;
         }
 
-     
         switch (this.perfilUsuarioLogado.toUpperCase()) {
             case "ATENDENTE":
-          
+
                 btnUsuarioTipoGestante.setVisible(true);
-                btnUsuarioTipoGestante.setSelected(true); 
+                btnUsuarioTipoGestante.setSelected(true);
                 break;
-                
+
             case "GERENTE":
-             
+
                 btnUsuarioTipoAtendente.setVisible(true);
                 btnUsuarioTipoMedico.setVisible(true);
                 btnUsuarioTipoGerente.setVisible(true);
@@ -69,7 +79,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
         }
     }
 
-   private void limparFormulario() {
+    private void limparFormulario() {
         txtNome.setText("");
         txtCpf.setText("");
         txtIdade.setText("");
@@ -86,11 +96,9 @@ public class FrCadUsuario extends javax.swing.JFrame {
 
         idUsuarioEdicao = null;
         txtCpf.setEnabled(true);
-        
-       
+
         aplicarPermissoes();
     }
-
 
     private void habilitarFormulario(boolean habilitar) {
         txtNome.setEnabled(habilitar);
@@ -138,8 +146,8 @@ public class FrCadUsuario extends javax.swing.JFrame {
         btnUsuarioTipoGerente = new javax.swing.JRadioButton();
         txtSenha = new javax.swing.JPasswordField();
         jLabel10 = new javax.swing.JLabel();
-        txtDataNascimento = new javax.swing.JTextField();
         txtCpf = new javax.swing.JFormattedTextField();
+        txtDataNascimento = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         btnCriarUsuario = new javax.swing.JButton();
         btnEditarUsuario = new javax.swing.JButton();
@@ -189,6 +197,12 @@ public class FrCadUsuario extends javax.swing.JFrame {
 
         jLabel10.setText("DATA DE NASCIMENTO:");
 
+        txtDataNascimento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtDataNascimentoActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -221,7 +235,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
                                 .addComponent(btnUsuarioTipoAtendente, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnUsuarioTipoGerente, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addContainerGap(90, Short.MAX_VALUE))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(txtCpf, javax.swing.GroupLayout.Alignment.LEADING)
@@ -434,7 +448,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Usuário atualizado com sucesso!");
             this.limparFormulario();
             this.habilitarFormulario(false);
-            return; 
+            return;
         }
         String nome = txtNome.getText();
         String cpf = txtCpf.getText();
@@ -444,6 +458,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
         String dataNasc = txtDataNascimento.getText();
         String idade = txtIdade.getText();
         String contato = txtContato.getText();
+        
 
         if (btnUsuarioTipoGestante.isSelected()) {
             FrCadGestante telaGestante = new FrCadGestante(nome, cpf, login, senha, email, dataNasc, contato, idade);
@@ -526,7 +541,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
         if (cpfDigitado != null && !cpfDigitado.trim().isEmpty()) {
             try {
                 UsuarioController controller = new UsuarioController();
-                
+
                 entidades.Usuario usuario = controller.buscarPorCpf(cpfDigitado.trim());
 
                 this.limparFormulario();
@@ -551,6 +566,10 @@ public class FrCadUsuario extends javax.swing.JFrame {
             }
         }
     }//GEN-LAST:event_btnEditarUsuarioActionPerformed
+
+    private void txtDataNascimentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDataNascimentoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDataNascimentoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -614,7 +633,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JTextField txtContato;
     private javax.swing.JFormattedTextField txtCpf;
-    private javax.swing.JTextField txtDataNascimento;
+    private javax.swing.JFormattedTextField txtDataNascimento;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtIdade;
     private javax.swing.JTextField txtLogin;

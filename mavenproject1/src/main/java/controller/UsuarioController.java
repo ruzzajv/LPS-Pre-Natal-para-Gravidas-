@@ -1,4 +1,4 @@
-    package controller;
+package controller;
 
 import dao.UsuarioDAO;
 import entidades.Usuario;
@@ -12,6 +12,7 @@ public class UsuarioController {
 
     private UsuarioDAO dao;
     private ValidatePessoaFisica validCPF;
+    validacao.ValidateUsuario validUsuario = new validacao.ValidateUsuario();
 
     public UsuarioController() {
         this.dao = new UsuarioDAO();
@@ -19,7 +20,7 @@ public class UsuarioController {
     }
 
     public void salvarUsuario(String nome, String cpf, String login, String senha, String email, String tipoPerfil) throws Exception {
-     
+
         if (nome == null || nome.trim().isEmpty()) {
             throw new Exception("Erro - Campo vazio: 'Nome'.");
         }
@@ -32,8 +33,12 @@ public class UsuarioController {
         if (dao.buscarObjetoPorCpf(cpf.trim()) != null) {
             throw new Exception("Erro - Já existe um usuário cadastrado com este CPF.");
         }
+         
+        if (!validUsuario.validaEmail(email)) {
+            throw new Exception("Erro - E-mail inválido! Use o formato exemplo@dominio.com");
+        }
 
-  
+
         Usuario novoUsuario = null;
 
         switch (tipoPerfil.toUpperCase()) {
@@ -54,7 +59,7 @@ public class UsuarioController {
         }
 
         novoUsuario.setNome(nome.trim());
-        novoUsuario.setCpf(cpf.trim()); 
+        novoUsuario.setCpf(cpf.trim());
         novoUsuario.setLogin(login.trim());
         novoUsuario.setSenha(senha);
         novoUsuario.setEmail(email);
@@ -83,6 +88,9 @@ public class UsuarioController {
         }
         if (nome == null || nome.trim().isEmpty()) {
             throw new Exception("Erro - Campo vazio: 'Nome'.");
+        }   
+        if (!validUsuario.validaEmail(email)) {
+            throw new Exception("Erro - E-mail inválido! Use o formato exemplo@dominio.com");
         }
 
         Usuario usuario = dao.buscarObjetoPorCpf(cpf);

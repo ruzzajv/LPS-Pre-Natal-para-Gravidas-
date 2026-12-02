@@ -68,13 +68,28 @@ public class UsuarioDAO {
             em.close();
         }
     }
-    
-  public Usuario buscarObjetoPorCpf(String cpf) {
+
+    private String formatarCpf(String cpf) {
+        if (cpf == null) {
+            return "";
+        }
+        String limpo = cpf.replaceAll("\\D", "");
+        if (limpo.length() == 11) {
+            return limpo.replaceAll("(\\d{3})(\\d{3})(\\d{3})(\\d{2})", "$1.$2.$3-$4");
+        }
+        return cpf.trim();
+    }
+
+    public Usuario buscarObjetoPorCpf(String cpf) {
         EntityManager em = getEntityManager();
+        String cpfFormatado = formatarCpf(cpf);
+        String cpfLimpo = (cpf != null) ? cpf.replaceAll("\\D", "") : "";
+
         try {
-            return em.createQuery("SELECT u FROM Usuario u WHERE u.cpf = :cpf", Usuario.class)
-                     .setParameter("cpf", cpf)
-                     .getSingleResult();
+            return em.createQuery("SELECT u FROM Usuario u WHERE u.cpf = :cpfFmt OR u.cpf = :cpfLimpo", Usuario.class)
+                    .setParameter("cpfFmt", cpfFormatado)
+                    .setParameter("cpfLimpo", cpfLimpo)
+                    .getSingleResult();
         } catch (Exception e) {
             return null;
         } finally {
@@ -82,13 +97,16 @@ public class UsuarioDAO {
         }
     }
 
-   
     public String buscarNomePorCpf(String cpf) {
         EntityManager em = getEntityManager();
+        String cpfFormatado = formatarCpf(cpf);
+        String cpfLimpo = (cpf != null) ? cpf.replaceAll("\\D", "") : "";
+
         try {
-            return em.createQuery("SELECT u.nome FROM Usuario u WHERE u.cpf = :cpf", String.class)
-                     .setParameter("cpf", cpf)
-                     .getSingleResult();
+            return em.createQuery("SELECT u.nome FROM Usuario u WHERE u.cpf = :cpfFmt OR u.cpf = :cpfLimpo", String.class)
+                    .setParameter("cpfFmt", cpfFormatado)
+                    .setParameter("cpfLimpo", cpfLimpo)
+                    .getSingleResult();
         } catch (Exception e) {
             return null;
         } finally {
@@ -96,23 +114,26 @@ public class UsuarioDAO {
         }
     }
 
-    
     public void excluirPorCpf(String cpf) throws Exception {
         EntityManager em = getEntityManager();
+        String cpfFormatado = formatarCpf(cpf);
+        String cpfLimpo = (cpf != null) ? cpf.replaceAll("\\D", "") : "";
+
         try {
             em.getTransaction().begin();
-            
+
             Usuario usuario = null;
             try {
-                usuario = em.createQuery("SELECT u FROM Usuario u WHERE u.cpf = :cpf", Usuario.class)
-                          .setParameter("cpf", cpf)
-                          .getSingleResult();
+                usuario = em.createQuery("SELECT u FROM Usuario u WHERE u.cpf = :cpfFmt OR u.cpf = :cpfLimpo", Usuario.class)
+                        .setParameter("cpfFmt", cpfFormatado)
+                        .setParameter("cpfLimpo", cpfLimpo)
+                        .getSingleResult();
             } catch (javax.persistence.NoResultException e) {
                 usuario = null;
             }
 
             if (usuario != null) {
-                em.remove(usuario); 
+                em.remove(usuario);
                 em.getTransaction().commit();
             } else {
                 throw new Exception("Nenhum usuário encontrado com o CPF informado: " + cpf);
@@ -126,13 +147,14 @@ public class UsuarioDAO {
             em.close();
         }
     }
-public Usuario fazerLogin(String login, String senha) {
+
+    public Usuario fazerLogin(String login, String senha) {
         EntityManager em = getEntityManager();
         try {
             return em.createQuery("SELECT u FROM Usuario u WHERE u.login = :login AND u.senha = :senha", Usuario.class)
-                     .setParameter("login", login)
-                     .setParameter("senha", senha)
-                     .getSingleResult();
+                    .setParameter("login", login)
+                    .setParameter("senha", senha)
+                    .getSingleResult();
         } catch (javax.persistence.NoResultException e) {
             return null; // Retorna nulo se a senha ou usuário estiverem errados
         } finally {

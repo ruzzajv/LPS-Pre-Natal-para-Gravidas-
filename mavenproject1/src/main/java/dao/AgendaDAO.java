@@ -83,14 +83,5 @@ public class AgendaDAO {
         }
     }
 
-    public List<Agenda> listarTodos() {
-        EntityManager em = getEntityManager();
-        try {
-            return em.createQuery("SELECT a FROM Agenda a", Agenda.class).getResultList();
-        } catch (Exception e) {
-            return null;
-        } finally {
-            em.close();
-        }
+    
     }
-}

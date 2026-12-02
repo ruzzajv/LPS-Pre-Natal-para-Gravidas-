@@ -29,6 +29,14 @@ public class FrCadGestante extends javax.swing.JFrame {
     private String idade;
 
     private String cpfGestanteEdicao = null;
+     private void adicionarMascaraData() {
+        try {
+            javax.swing.text.MaskFormatter maskData = new javax.swing.text.MaskFormatter("##/##/####");
+            maskData.install(txtDiaDaDescoberta);
+        } catch (java.text.ParseException ex) {
+            java.util.logging.Logger.getLogger(FrCadUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+    }
 
     private void limparFormulario() {
         txtDiaDaDescoberta.setText("");
@@ -66,6 +74,7 @@ public class FrCadGestante extends javax.swing.JFrame {
     public FrCadGestante() {
         initComponents();
         setLocationRelativeTo(null);
+        adicionarMascaraData();
     }
 
     /**
@@ -84,11 +93,11 @@ public class FrCadGestante extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        txtDiaDaDescoberta = new javax.swing.JTextField();
         txtSemanasDeGravidez = new javax.swing.JTextField();
         txtPrevisaoDoParto = new javax.swing.JTextField();
         BtnGravidezDeRisco = new javax.swing.JRadioButton();
         jLabel8 = new javax.swing.JLabel();
+        txtDiaDaDescoberta = new javax.swing.JFormattedTextField();
         jLabel1 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         btnCriarGestante = new javax.swing.JButton();
@@ -127,15 +136,15 @@ public class FrCadGestante extends javax.swing.JFrame {
 
         jLabel7.setText("GRAVIDEZ DE RISCO: ");
 
+        BtnGravidezDeRisco.setText("SIM");
+
+        jLabel8.setText("PREVISAO DO PARTO:");
+
         txtDiaDaDescoberta.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtDiaDaDescobertaActionPerformed(evt);
             }
         });
-
-        BtnGravidezDeRisco.setText("SIM");
-
-        jLabel8.setText("PREVISAO DO PARTO:");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -155,10 +164,10 @@ public class FrCadGestante extends javax.swing.JFrame {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(txtDiaDaDescoberta, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(txtDiaDaDescoberta, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel5)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 93, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 106, Short.MAX_VALUE)
                         .addComponent(txtSemanasDeGravidez, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
@@ -311,10 +320,6 @@ public class FrCadGestante extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField1ActionPerformed
 
-    private void txtDiaDaDescobertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDiaDaDescobertaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDiaDaDescobertaActionPerformed
-
     private void jToggleButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jToggleButton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jToggleButton1ActionPerformed
@@ -451,6 +456,10 @@ public class FrCadGestante extends javax.swing.JFrame {
   // TODO add your handling code here:
     }//GEN-LAST:event_btnLimparGestanteActionPerformed
 
+    private void txtDiaDaDescobertaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDiaDaDescobertaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDiaDaDescobertaActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -506,7 +515,7 @@ public class FrCadGestante extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField1;
     private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JTextArea mostrador;
-    private javax.swing.JTextField txtDiaDaDescoberta;
+    private javax.swing.JFormattedTextField txtDiaDaDescoberta;
     private javax.swing.JTextField txtPrevisaoDoParto;
     private javax.swing.JTextField txtSemanasDeGravidez;
     // End of variables declaration//GEN-END:variables
