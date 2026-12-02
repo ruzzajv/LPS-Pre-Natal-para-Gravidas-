@@ -4,6 +4,7 @@ import controller.UsuarioController;
 import dao.UsuarioDAO;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.JFormattedTextField;
 import javax.swing.JOptionPane;
 
 /**
@@ -16,7 +17,14 @@ public class FrCadUsuario extends javax.swing.JFrame {
     private String perfilUsuarioLogado;
     private Long idUsuarioEdicao = null;
     
-    
+    private void adicionarMascaraCPF() {
+    try {
+        javax.swing.text.MaskFormatter maskCPF = new javax.swing.text.MaskFormatter("###.###.###-##");
+        maskCPF.install( txtCpf);
+    } catch (java.text.ParseException ex) { 
+        java.util.logging.Logger.getLogger(FrCadUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+    }
+}
 
     public void setTelaAnterior(javax.swing.JFrame tela) {
         this.telaAnterior = tela;
@@ -30,6 +38,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
         this.perfilUsuarioLogado = perfilUsuarioLogado;
         initComponents();
         aplicarPermissoes();
+        adicionarMascaraCPF();
     }
 
     private void aplicarPermissoes() {
@@ -78,7 +87,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
         idUsuarioEdicao = null;
         txtCpf.setEnabled(true);
         
-        // Re-aplica as seleções padrões com base no perfil
+       
         aplicarPermissoes();
     }
 
@@ -119,7 +128,6 @@ public class FrCadUsuario extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
-        txtCpf = new javax.swing.JTextField();
         txtIdade = new javax.swing.JTextField();
         txtLogin = new javax.swing.JTextField();
         txtEmail = new javax.swing.JTextField();
@@ -131,6 +139,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
         txtSenha = new javax.swing.JPasswordField();
         jLabel10 = new javax.swing.JLabel();
         txtDataNascimento = new javax.swing.JTextField();
+        txtCpf = new javax.swing.JFormattedTextField();
         jPanel4 = new javax.swing.JPanel();
         btnCriarUsuario = new javax.swing.JButton();
         btnEditarUsuario = new javax.swing.JButton();
@@ -205,16 +214,6 @@ public class FrCadUsuario extends javax.swing.JFrame {
                         .addGap(45, 45, 45)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtLogin)
-                                    .addComponent(txtIdade)
-                                    .addComponent(txtCpf)
-                                    .addComponent(txtNome)
-                                    .addComponent(txtContato)
-                                    .addComponent(txtEmail)
-                                    .addComponent(txtSenha))
-                                .addGap(82, 82, 82))
-                            .addGroup(jPanel3Layout.createSequentialGroup()
                                 .addComponent(btnUsuarioTipoGestante, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(btnUsuarioTipoMedico, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -222,7 +221,17 @@ public class FrCadUsuario extends javax.swing.JFrame {
                                 .addComponent(btnUsuarioTipoAtendente, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(18, 18, 18)
                                 .addComponent(btnUsuarioTipoGerente, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(txtCpf, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtLogin, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtIdade, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtNome, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtContato, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtEmail, javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtSenha, javax.swing.GroupLayout.Alignment.LEADING))
+                                .addGap(82, 82, 82))))))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -604,7 +613,7 @@ public class FrCadUsuario extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JTextField txtContato;
-    private javax.swing.JTextField txtCpf;
+    private javax.swing.JFormattedTextField txtCpf;
     private javax.swing.JTextField txtDataNascimento;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtIdade;

@@ -126,7 +126,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnEntrarNaAbaDeInformacoes">
               <Properties>
-                <Property name="text" type="java.lang.String" value="ENTRAR NA ABA DE INFORMA&#xc7;OES "/>
+                <Property name="text" type="java.lang.String" value="CADASTRAR INFORMA&#xc7;OES"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEntrarNaAbaDeInformacoesActionPerformed"/>
@@ -134,7 +134,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnEntrarNoForumDeApoioDasGestante">
               <Properties>
-                <Property name="text" type="java.lang.String" value="ENTRAR NO FORUM DE APOIO DAS GESTANTES"/>
+                <Property name="text" type="java.lang.String" value="CADASTRAR NO FORUM DAS GESTANTES"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEntrarNoForumDeApoioDasGestanteActionPerformed"/>

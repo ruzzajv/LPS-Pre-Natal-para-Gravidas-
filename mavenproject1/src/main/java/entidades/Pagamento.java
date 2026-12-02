@@ -1,6 +1,8 @@
 package entidades;
 
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import javax.persistence.*;
 
@@ -24,9 +26,12 @@ public class Pagamento implements Serializable {
 
     private String status;
 
+    private int totalParcelas;
+
+    private int parcelasPagas;
+
     private String formaPagamento;
-    
-    // Campo de texto livre para o nome (para facilitar a apresentação)
+
     private String nomePaciente;
 
     @OneToOne
@@ -36,12 +41,17 @@ public class Pagamento implements Serializable {
     public Pagamento() {
     }
 
-    public void processarPagamento() {}
-    public void cancelarCobranca() {}
-    public void gerarComprovante() {}
-    public void verificarAtraso() {}
+    public void processarPagamento() {
+    }
 
-    // --- GETTERS E SETTERS ---
+    public void cancelarCobranca() {
+    }
+
+    public void gerarComprovante() {
+    }
+
+    public void verificarAtraso() {
+    }
 
     public Long getIdPagamento() {
         return idPagamento;
@@ -106,4 +116,38 @@ public class Pagamento implements Serializable {
     public void setConsulta(Consulta consulta) {
         this.consulta = consulta;
     }
+
+    public int getParcelasPagas() {
+        if (dataPagamento == null) {
+            return 0;
+        }
+
+        if (totalParcelas <= 1 && !"CREDITO".equalsIgnoreCase(this.formaPagamento)) {
+            return 1;
+        }
+
+        long mesesPassados = ChronoUnit.MONTHS.between((java.time.temporal.Temporal) this.dataPagamento, LocalDate.now());
+
+        if (mesesPassados < 0) {
+            return 0;
+        }
+        if (mesesPassados > totalParcelas) {
+            return totalParcelas;
+        }
+
+        return (int) mesesPassados;
+    }
+
+    public String getStatusParcelas() {
+        if (totalParcelas <= 1) {
+            return "1 de 1 (À vista)";
+        }
+
+        int pagas = getParcelasPagas();
+        if (pagas >= totalParcelas) {
+            return pagas + " de " + totalParcelas + " (Quitado)";
+        }
+        return pagas + " de " + totalParcelas + " parcelas";
+    }
+
 }

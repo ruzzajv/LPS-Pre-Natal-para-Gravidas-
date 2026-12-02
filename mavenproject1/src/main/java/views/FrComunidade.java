@@ -22,14 +22,19 @@ public class FrComunidade extends javax.swing.JFrame {
     
     public void setTipoUsuario(String tipo) {
         this.tipoUsuarioAtual = tipo;
+        if ("GESTANTE".equalsIgnoreCase(tipo)) {
+            btnEntrarNaAbaDeInformacoes.setVisible(false);
+        } 
     }
+   
     /**
      * Creates new form FrComunidade
      */
     public FrComunidade() {
         initComponents();
     }
-
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -59,10 +64,10 @@ public class FrComunidade extends javax.swing.JFrame {
         jLabel2.setFont(new java.awt.Font("Bitstream Charter", 3, 18)); // NOI18N
         jLabel2.setText("ESCOLHA UMA AÇÃO");
 
-        btnEntrarNaAbaDeInformacoes.setText("ENTRAR NA ABA DE INFORMAÇOES ");
+        btnEntrarNaAbaDeInformacoes.setText("CADASTRAR INFORMAÇOES");
         btnEntrarNaAbaDeInformacoes.addActionListener(this::btnEntrarNaAbaDeInformacoesActionPerformed);
 
-        btnEntrarNoForumDeApoioDasGestante.setText("ENTRAR NO FORUM DE APOIO DAS GESTANTES");
+        btnEntrarNoForumDeApoioDasGestante.setText("CADASTRAR NO FORUM DAS GESTANTES");
         btnEntrarNoForumDeApoioDasGestante.addActionListener(this::btnEntrarNoForumDeApoioDasGestanteActionPerformed);
 
         btnVoltar.setText("VOLTAR");
@@ -143,10 +148,7 @@ public class FrComunidade extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnEntrarNaAbaDeInformacoesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarNaAbaDeInformacoesActionPerformed
-        if ("GESTANTE".equalsIgnoreCase(tipoUsuarioAtual)) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Acesso Negado! Apenas Atendentes podem cadastrar informações.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
-            return; 
-        }
+       
         views.FrComunidadeInfo telaInfo = new views.FrComunidadeInfo();
         telaInfo.setTelaAnterior(this);
         telaInfo.setLocationRelativeTo(null);
