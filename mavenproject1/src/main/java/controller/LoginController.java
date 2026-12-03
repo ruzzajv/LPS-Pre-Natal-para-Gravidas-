@@ -26,27 +26,28 @@ public class LoginController {
         Usuario usuarioAutenticado = dao.fazerLogin(login, senha);
 
         if (usuarioAutenticado != null) {
-            
-            
+
             SessaoController.setUsuarioLogado(usuarioAutenticado);
-            
+
             JOptionPane.showMessageDialog(telaLogin, "Login efetuado com sucesso! Bem-vindo(a), " + usuarioAutenticado.getNome());
-            telaLogin.dispose(); 
-            
+            telaLogin.dispose();
+
             if (usuarioAutenticado instanceof Gerente) {
                 new FrGerente().setVisible(true);
             } else if (usuarioAutenticado instanceof Atendente) {
                 new FrAtendente().setVisible(true);
             } else if (usuarioAutenticado instanceof Medico) {
-                new FrMedico().setVisible(true);
+                FrMedico telaMedico = new FrMedico();
+                telaMedico.setMedicoLogado((Medico) usuarioAutenticado);
+                telaMedico.setVisible(true);
             } else if (usuarioAutenticado instanceof Gestante) {
                 new FrGestante().setVisible(true);
             } else {
                 JOptionPane.showMessageDialog(null, "Perfil de utilizador desconhecido!");
             }
-            
+
         } else {
-            
+
             JOptionPane.showMessageDialog(telaLogin, "Utilizador ou senha incorretos!", "Erro de Autenticação", JOptionPane.ERROR_MESSAGE);
             telaLogin.limparCampos();
         }
